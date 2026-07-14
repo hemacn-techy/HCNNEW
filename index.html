@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official website of the Cyber Security Club at PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi. Empowering students for a safer digital future under the guidance of Ms. Hema C N.">
+    <meta name="keywords" content="cyber security, school club, ethical hacking, digital safety, PM SHRI Kendriya Vidyalaya, Ms. Hema C N, Kochi, naval base, cyber safety">
+    <meta name="author" content="Cyber Security Club KV No. 1 Kochi">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Cyber Security Club - PM SHRI KV No. 1 Naval Base Kochi">
+    <meta property="og:description" content="Empowering students for a safer digital future. Join the club, explore activities, learn ethical hacking, cyber laws, and test your skills.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://cyberclub-kvkochi.org">
+    
+    <title>Cyber Security Club | PM SHRI KV No.1 Naval Base Kochi</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Local CSS Style Sheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Cyber Matrix Background Canvas -->
+    <canvas id="matrix-canvas"></canvas>
+    
+    <!-- Scanning HUD Effect overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Header & Navigation -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <a href="#home" class="logo" id="nav-logo">
+                <span class="logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                <div class="logo-text">
+                    <span class="logo-main">CYBER SEC</span>
+                    <span class="logo-sub">CLUB KV1 KOCHI</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-links">
+                <a href="#home" class="nav-item active" data-view="home"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#about" class="nav-item" data-view="about"><i class="fa-solid fa-circle-info"></i> About</a>
+                <a href="#activities" class="nav-item" data-view="activities"><i class="fa-solid fa-code"></i> Activities</a>
+                <a href="#resources" class="nav-item" data-view="resources"><i class="fa-solid fa-book-open"></i> Resources</a>
+                <a href="#events" class="nav-item" data-view="events"><i class="fa-solid fa-calendar-days"></i> Events</a>
+                <a href="#achievements" class="nav-item" data-view="achievements"><i class="fa-solid fa-trophy"></i> Achievements</a>
+                <a href="#gallery" class="nav-item" data-view="gallery"><i class="fa-solid fa-images"></i> Gallery</a>
+                <a href="#join" class="btn-join-nav" data-view="join">Join Club</a>
+            </nav>
+            
+            <div class="mobile-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="content-view active-view">
+            <div class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="cyber-badge"><i class="fa-solid fa-circle-dot animate-pulse"></i> DIGITAL SHIELD INITIATIVE</div>
+                    <h1 class="hero-title">Empowering Students for a <span class="highlight-cyan">Safer Digital Future</span></h1>
+                    <p class="hero-subtitle">Welcome to the Cyber Security Club of PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi. Explore ethical hacking, digital forensics, coding, and guard the web.</p>
+                    
+                    <div class="motto-box">
+                        <span class="motto-label">OUR MOTTO</span>
+                        <h2 class="motto-text">"Secure Today, Innovate Tomorrow"</h2>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#join" class="btn btn-primary" onclick="navigateToSection('join')"><i class="fa-solid fa-user-plus"></i> Join the Club</a>
+                        <a href="#activities" class="btn btn-secondary" onclick="navigateToSection('activities')"><i class="fa-solid fa-bolt"></i> Explore Activities</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="cyber-shield-container">
+                        <div class="shield-ring outer-ring"></div>
+                        <div class="shield-ring inner-ring"></div>
+                        <div class="shield-icon-wrapper">
+                            <i class="fa-solid fa-shield-virus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Terminal Box -->
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="btn-term close"></span>
+                        <span class="btn-term minimize"></span>
+                        <span class="btn-term maximize"></span>
+                    </div>
+                    <div class="terminal-title"><i class="fa-solid fa-terminal"></i> security_core.sh</div>
+                </div>
+                <div class="terminal-body" id="home-terminal">
+                    <p class="term-line output-text"><span class="highlight-green">system@kv1cyberclub:~$</span> ./init_welcome.sh</p>
+                    <p class="term-line output-text">Initializing Security Console...</p>
+                    <p class="term-line output-text">Club Mentor Loaded: <span class="highlight-cyan">Ms. Hema C N (Computer Science Teacher)</span></p>
+                    <p class="term-line text-block">
+                        The Cyber Security Club at PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi is an initiative dedicated to creating cyber-aware, responsible, and skilled digital citizens. Under the guidance of our club mentor, we provide students with opportunities to explore cybersecurity, ethical hacking concepts, digital forensics, cyber ethics, and emerging technologies.
+                    </p>
+                    <p class="term-line text-block">
+                        Our mission is to inspire curiosity, develop critical problem-solving skills, and promote a safe and responsible digital environment.
+                    </p>
+                    <p class="term-line blink-line"><span class="highlight-purple">Learn • Protect • Innovate</span> <span class="cursor">_</span></p>
+                </div>
+            </div>
+
+            <!-- Live Cyber Statistics HUD -->
+            <div class="stats-hud">
+                <div class="hud-card">
+                    <div class="hud-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="hud-info">
+                        <h3>Classes VI - XII</h3>
+                        <p>Eligibility Range</p>
+                    </div>
+                </div>
+                <div class="hud-card">
+                    <div class="hud-icon"><i class="fa-solid fa-book-skull"></i></div>
+                    <div class="hud-info">
+                        <h3>9+ Topics</h3>
+                        <p>Core Areas Covered</p>
+                    </div>
+                </div>
+                <div class="hud-card">
+                    <div class="hud-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <div class="hud-info">
+                        <h3>4+ Core Areas</h3>
+                        <p>Hands-On Activities</p>
+                    </div>
+                </div>
+                <div class="hud-card">
+                    <div class="hud-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="hud-info">
+                        <h3>100% Free</h3>
+                        <p>Student Membership</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-shield"></i> INTEL DEPT</div>
+                <h2 class="section-title">About The Club</h2>
+                <div class="section-separator"></div>
+            </div>
+
+            <div class="about-grid">
+                <!-- Vision Card -->
+                <div class="cyber-card glassmorphic glow-purple">
+                    <div class="card-edge-top"></div>
+                    <div class="card-icon"><i class="fa-solid fa-eye-low-vision"></i></div>
+                    <h3 class="card-heading">Our Vision</h3>
+                    <p class="card-description">
+                        To cultivate a generation of cyber-smart students equipped with the knowledge and skills necessary to navigate, safeguard, and secure the digital world.
+                    </p>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="cyber-card glassmorphic glow-cyan">
+                    <div class="card-edge-top"></div>
+                    <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3 class="card-heading">Our Mission</h3>
+                    <ul class="cyber-list">
+                        <li><i class="fa-solid fa-caret-right highlight-cyan"></i> Promote cybersecurity awareness among students.</li>
+                        <li><i class="fa-solid fa-caret-right highlight-cyan"></i> Encourage ethical and responsible use of technology.</li>
+                        <li><i class="fa-solid fa-caret-right highlight-cyan"></i> Develop practical skills through hands-on activities.</li>
+                        <li><i class="fa-solid fa-caret-right highlight-cyan"></i> Foster teamwork, innovation, and critical thinking.</li>
+                        <li><i class="fa-solid fa-caret-right highlight-cyan"></i> Prepare students for future careers in cybersecurity.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Club Mentor Section -->
+            <div class="mentor-section">
+                <div class="mentor-card glassmorphic border-neon-cyan">
+                    <div class="mentor-badge"><i class="fa-solid fa-award"></i> CLUB MENTOR</div>
+                    <div class="mentor-profile-wrapper">
+                        <div class="mentor-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="mentor-details">
+                            <h3 class="mentor-name">Ms. Hema C N</h3>
+                            <h4 class="mentor-role">Computer Science Teacher</h4>
+                            <p class="mentor-org">PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi</p>
+                            <p class="mentor-bio">
+                                With extensive expertise in Computer Science education, Artificial Intelligence, Python Coding, and Emerging Digital Technologies, Ms. Hema C N guides students in exploring modern cybersecurity practices, secure coding systems, and internet safety.
+                            </p>
+                            <div class="mentor-specialties">
+                                <span class="spec-tag">Computer Science</span>
+                                <span class="spec-tag">Artificial Intelligence</span>
+                                <span class="spec-tag">Coding & Tech</span>
+                                <span class="spec-tag">Digital Safety</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ACTIVITIES SECTION -->
+        <section id="activities" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-network-wired"></i> OPERATIONS</div>
+                <h2 class="section-title">Club Activities</h2>
+                <p class="section-intro">Practical and engaging programs designed to build robust cybersecurity skills and active awareness.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <!-- Activity Categories Grid -->
+            <div class="activities-grid">
+                
+                <!-- Category 1 -->
+                <div class="activity-box glow-cyan">
+                    <div class="box-header">
+                        <i class="fa-solid fa-bullhorn box-icon"></i>
+                        <h3>Cyber Campaigns</h3>
+                    </div>
+                    <ul class="activity-items">
+                        <li><strong>Password Security:</strong> Interactive sessions on crafting complex, uncrackable passwords.</li>
+                        <li><strong>Safe Internet Usage:</strong> Training to identify malware, secure browsers, and shield online privacy.</li>
+                        <li><strong>Digital Citizenship:</strong> Cultivating responsible online behavior and social media etiquette.</li>
+                        <li><strong>Cyber Safety Pledge:</strong> School-wide campaigns promoting protective digital protocols.</li>
+                    </ul>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="activity-box glow-purple">
+                    <div class="box-header">
+                        <i class="fa-solid fa-hand-holding-hand box-icon"></i>
+                        <h3>Hands-On Learning</h3>
+                    </div>
+                    <ul class="activity-items">
+                        <li><strong>Network Security:</strong> Inspecting local networks, ports, and understanding basic routing security.</li>
+                        <li><strong>Secure Coding:</strong> Learning how to write code resilient to standard exploits (SQLi, XSS).</li>
+                        <li><strong>Security Demos:</strong> Safe simulation of phishing pages and defenses against credential theft.</li>
+                        <li><strong>Threat Exercises:</strong> Identifying systems vulnerability and scanning for threats in dummy models.</li>
+                    </ul>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="activity-box glow-green">
+                    <div class="box-header">
+                        <i class="fa-solid fa-gamepad box-icon"></i>
+                        <h3>Competitions</h3>
+                    </div>
+                    <ul class="activity-items">
+                        <li><strong>Cyber Quiz:</strong> Inter-class quiz competitions focusing on safety facts and tech structures.</li>
+                        <li><strong>Poster Making:</strong> Creating awareness posters to spread safety warnings across school.</li>
+                        <li><strong>Capture The Flag:</strong> Beginner-friendly CTF challenges to decode messages and reverse hashes.</li>
+                        <li><strong>Coding Challenges:</strong> Time-bound security coding sprints in Python/HTML.</li>
+                    </ul>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="activity-box glow-pink">
+                    <div class="box-header">
+                        <i class="fa-solid fa-folder-open box-icon"></i>
+                        <h3>Projects</h3>
+                    </div>
+                    <ul class="activity-items">
+                        <li><strong>Safety Posters:</strong> Infographics designed by students representing key safety pillars.</li>
+                        <li><strong>Phishing Detectors:</strong> Simple scripts and extensions designed to flag malicious link markers.</li>
+                        <li><strong>Secure Web Dev:</strong> Building responsive websites with sanitization and security configs.</li>
+                        <li><strong>AI-Based Security:</strong> Exploratory systems leveraging machine learning models to detect spam.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE WIDGETS DOCK -->
+            <div class="widgets-dock-header">
+                <h3><i class="fa-solid fa-gears highlight-cyan"></i> Student Interactive Sandbox</h3>
+                <p>Try out these live cybersecurity tools built directly into our platform.</p>
+            </div>
+
+            <div class="widgets-grid">
+                
+                <!-- Password Strength Tester -->
+                <div class="widget-card glassmorphic glow-cyan" id="password-tester-widget">
+                    <div class="widget-title"><i class="fa-solid fa-key"></i> Cyber Password Analyzer</div>
+                    <p class="widget-desc">Test how strong your password is. This tool performs client-side analysis of entropy, characters, and calculates estimated hacking time using custom mathematical models.</p>
+                    
+                    <div class="tester-input-group">
+                        <div class="input-wrapper">
+                            <input type="password" id="test-password-input" placeholder="Type password here..." autocomplete="off">
+                            <button type="button" id="toggle-pw-visibility"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                        <div class="strength-bar-container">
+                            <div class="strength-bar" id="pw-strength-bar"></div>
+                        </div>
+                        <div class="strength-label" id="pw-strength-label">Strength: Waiting for input...</div>
+                    </div>
+
+                    <div class="tester-results" id="pw-tester-details">
+                        <div class="result-metric">
+                            <span class="metric-name">Entropy Level:</span>
+                            <span class="metric-val" id="metric-entropy">-</span>
+                        </div>
+                        <div class="result-metric">
+                            <span class="metric-name">Estimated Crack Time:</span>
+                            <span class="metric-val highlight-green" id="metric-crack-time">-</span>
+                        </div>
+                        <div class="result-checks">
+                            <span class="check-item invalid" id="chk-len"><i class="fa-solid fa-circle-xmark"></i> Min 8 Characters</span>
+                            <span class="check-item invalid" id="chk-num"><i class="fa-solid fa-circle-xmark"></i> Numbers</span>
+                            <span class="check-item invalid" id="chk-spec"><i class="fa-solid fa-circle-xmark"></i> Symbols</span>
+                            <span class="check-item invalid" id="chk-mix"><i class="fa-solid fa-circle-xmark"></i> Case Mix</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Cyber Quiz -->
+                <div class="widget-card glassmorphic glow-purple" id="quiz-widget">
+                    <div class="widget-title"><i class="fa-solid fa-circle-question"></i> KV1 Cyber Trivia & Quiz</div>
+                    <div id="quiz-intro-screen">
+                        <p class="widget-desc">Test your cyber-safety knowledge! Answer standard questions to earn your score and unlock a simulated Cyber Guardian Cadet Rank.</p>
+                        <button type="button" class="btn btn-primary btn-block" id="start-quiz-btn"><i class="fa-solid fa-play"></i> Initialize Quiz</button>
+                    </div>
+                    
+                    <div id="quiz-question-screen" class="hidden">
+                        <div class="quiz-progress-bar">
+                            <div class="progress-fill" id="quiz-progress-fill"></div>
+                        </div>
+                        <div class="quiz-info-header">
+                            <span id="quiz-question-num">Question 1 of 5</span>
+                            <span class="quiz-timer" id="quiz-timer"><i class="fa-regular fa-clock"></i> <span id="timer-val">15</span>s</span>
+                        </div>
+                        <h4 id="quiz-question-text" class="question-title">What is the most secure method for secondary authentication?</h4>
+                        <div class="quiz-options" id="quiz-options-container">
+                            <!-- JS will inject options here -->
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-screen" class="hidden">
+                        <div class="quiz-score-circle">
+                            <span class="score-num" id="quiz-score-val">0</span>
+                            <span class="score-den">/ 5</span>
+                        </div>
+                        <h4 class="result-rank-title" id="quiz-rank-label">Rank: Cyber Novice</h4>
+                        <p id="quiz-result-desc">Ensure you study password safety and network protocols!</p>
+                        <div class="quiz-actions-group">
+                            <button type="button" class="btn btn-secondary" id="restart-quiz-btn"><i class="fa-solid fa-rotate-left"></i> Retry Quiz</button>
+                            <button type="button" class="btn btn-primary" id="claim-cert-btn"><i class="fa-solid fa-signature"></i> Claim Credentials</button>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Certificate Modal (Hidden inside container) -->
+                    <div id="cert-wrapper" class="hidden">
+                        <div class="cyber-cert-box">
+                            <div class="cert-border"></div>
+                            <h4>CERTIFICATE OF MERIT</h4>
+                            <p class="cert-desc">Awarded to student for proving excellence in Cyber Trivia</p>
+                            <h3 class="cert-name" id="cert-candidate-name">Cyber Guardian</h3>
+                            <div class="cert-footer">
+                                <div>
+                                    <span class="sig-line"></span>
+                                    <small>Club Mentor</small>
+                                </div>
+                                <div class="badge-gold">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close-cert" id="close-cert-btn"><i class="fa-solid fa-xmark"></i> Close</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 5. RESOURCES SECTION -->
+        <section id="resources" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-folder-open"></i> ARCHIVES</div>
+                <h2 class="section-title">Learning Resources</h2>
+                <p class="section-intro">Access resources and study topics to build a robust safety baseline.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <!-- Curriculum/Topics Roadmap -->
+            <div class="resources-container">
+                <h3 class="resources-subtitle"><i class="fa-solid fa-map-location-dot highlight-cyan"></i> Cyber Roadmap Topics</h3>
+                
+                <div class="topics-roadmap">
+                    <div class="roadmap-node" data-topic="intro">
+                        <div class="node-badge">01</div>
+                        <div class="node-details">
+                            <h4>Introduction to Cyber Security</h4>
+                            <p>Core concepts, CIA triad (Confidentiality, Integrity, Availability), and security fundamentals.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="hacking">
+                        <div class="node-badge">02</div>
+                        <div class="node-details">
+                            <h4>Ethical Hacking Concepts</h4>
+                            <p>Understand how hackers think to build robust defenses. Scope, rules, and methodology.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="forensics">
+                        <div class="node-badge">03</div>
+                        <div class="node-details">
+                            <h4>Digital Forensics</h4>
+                            <p>Analyzing file systems, log files, recovering deleted details, and maintaining evidence integrity.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="network">
+                        <div class="node-badge">04</div>
+                        <div class="node-details">
+                            <h4>Network Security</h4>
+                            <p>IP addressing, routing protocols, firewalls, Wi-Fi security, and packet sniffing using Wireshark.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="web">
+                        <div class="node-badge">05</div>
+                        <div class="node-details">
+                            <h4>Web Security Fundamentals</h4>
+                            <p>HTTPS protocol, cookie mechanics, authentication structures, and cross-site scripting prevention.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="malware">
+                        <div class="node-badge">06</div>
+                        <div class="node-details">
+                            <h4>Malware Awareness</h4>
+                            <p>Identifying Trojans, spyware, ransomware, keyloggers, and methods of endpoint security.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="privacy">
+                        <div class="node-badge">07</div>
+                        <div class="node-details">
+                            <h4>Data Privacy & Protection</h4>
+                            <p>Encryption basics, symmetric/asymmetric keys, VPN systems, and keeping accounts safe.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="laws">
+                        <div class="node-badge">08</div>
+                        <div class="node-details">
+                            <h4>Cyber Laws & Ethics</h4>
+                            <p>IT Act guidelines, digital ethics, safety provisions, reporting online crimes, and online bullying prevention.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-node" data-topic="ai">
+                        <div class="node-badge">09</div>
+                        <div class="node-details">
+                            <h4>AI in Cyber Security</h4>
+                            <p>Machine learning applications, automated defense, phishing pattern detection, and AI ethics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended External Platforms -->
+                <div class="platforms-dock">
+                    <h3 class="resources-subtitle"><i class="fa-solid fa-circle-nodes highlight-purple"></i> Recommended External Platforms</h3>
+                    <div class="platforms-grid">
+                        
+                        <a href="https://owasp.org" target="_blank" rel="noopener noreferrer" class="platform-link-card glassmorphic glow-cyan">
+                            <div class="platform-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                            <h4>OWASP Foundation</h4>
+                            <p>Global non-profit securing software with documentation and standards (OWASP Top 10).</p>
+                            <span class="link-arrow">Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+
+                        <a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer" class="platform-link-card glassmorphic glow-purple">
+                            <div class="platform-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+                            <h4>TryHackMe</h4>
+                            <p>Interactive lab-based learning platform for cybersecurity, networking, and ethical hacking.</p>
+                            <span class="link-arrow">Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+
+                        <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="platform-link-card glassmorphic glow-green">
+                            <div class="platform-icon"><i class="fa-solid fa-building-shield"></i></div>
+                            <h4>CISA Portal</h4>
+                            <p>Cybersecurity & Infrastructure Security Agency. Provides vital cyber alerts and threat intelligence.</p>
+                            <span class="link-arrow">Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+
+                        <a href="https://www.cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="platform-link-card glassmorphic glow-pink">
+                            <div class="platform-icon"><i class="fa-solid fa-gavel"></i></div>
+                            <h4>National Cyber Portal</h4>
+                            <p>India's central cybercrime report desk, safety guidelines, awareness materials, and emergency contact details.</p>
+                            <span class="link-arrow">Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="platform-link-card glassmorphic glow-blue">
+                            <div class="platform-icon"><i class="fa-brands fa-github"></i></div>
+                            <h4>GitHub Open Source</h4>
+                            <p>Explore source files, security scanners, custom Python modules, and open-source tools.</p>
+                            <span class="link-arrow">Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. EVENTS SECTION -->
+        <section id="events" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-calendar-check"></i> DEPLOYMENTS</div>
+                <h2 class="section-title">Events & Workshops</h2>
+                <p class="section-intro">Stay updated with our yearly cycles and upcoming training schedules.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <div class="events-container">
+                <!-- Upcoming Timeline -->
+                <div class="timeline-wrapper">
+                    <h3 class="events-subtitle"><i class="fa-solid fa-bullseye highlight-cyan"></i> Upcoming Events</h3>
+                    <div class="timeline">
+                        <div class="timeline-item left">
+                            <div class="timeline-date">Upcoming</div>
+                            <div class="timeline-content border-neon-cyan">
+                                <h4>Cyber Hygiene Workshop</h4>
+                                <p>Essential session on device configuration, safety updates, multi-factor setups, and preventing standard account breaches.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item right">
+                            <div class="timeline-date">Upcoming</div>
+                            <div class="timeline-content border-neon-purple">
+                                <h4>Secure Password Challenge</h4>
+                                <p>Interactive contest challenging students to write complex scripts or passwords resistant to decryption scripts.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item left">
+                            <div class="timeline-date">Upcoming</div>
+                            <div class="timeline-content border-neon-green">
+                                <h4>Cyber Safety Awareness Drive</h4>
+                                <p>Spreading custom awareness banners, brochures, and digital guidelines across classes VI through XII.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item right">
+                            <div class="timeline-date">Upcoming</div>
+                            <div class="timeline-content border-neon-pink">
+                                <h4>School-Level Cyber Quiz</h4>
+                                <p>The annual security competition testing cybersecurity concepts and ethics, with prizes for the top teams.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Annual Core Activities -->
+                <div class="annual-activities-box">
+                    <h3 class="events-subtitle"><i class="fa-solid fa-clock-rotate-left highlight-purple"></i> Annual Activities</h3>
+                    <div class="annual-grid">
+                        <div class="annual-card glassmorphic">
+                            <div class="annual-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h4>Cyber Security Awareness Month</h4>
+                            <p>A month-long series of competitions, quizzes, and safety seminars held in October to promote safe online habits.</p>
+                        </div>
+                        <div class="annual-card glassmorphic">
+                            <div class="annual-icon"><i class="fa-solid fa-globe"></i></div>
+                            <h4>Internet Safety Week</h4>
+                            <p>Workshops focusing on secure browsing, digital footprints, and social media safety during international safety campaigns.</p>
+                        </div>
+                        <div class="annual-card glassmorphic">
+                            <div class="annual-icon"><i class="fa-solid fa-brain"></i></div>
+                            <h4>AI & Cyber Security Workshop</h4>
+                            <p>Exploring artificial intelligence applications, deepfakes, threat detection, and AI ethics.</p>
+                        </div>
+                        <div class="annual-card glassmorphic">
+                            <div class="annual-icon"><i class="fa-solid fa-user-tie"></i></div>
+                            <h4>Expert Talks</h4>
+                            <p>Special sessions conducted by industry professionals, ethical hackers, and cyber law experts sharing career roadmaps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ACHIEVEMENTS SECTION -->
+        <section id="achievements" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-trophy"></i> LAURELS</div>
+                <h2 class="section-title">Student Achievements</h2>
+                <p class="section-intro">Celebrating student innovation, coding prowess, and security competition excellence.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <div class="achievements-container">
+                <div class="achievements-intro glassmorphic border-neon-cyan">
+                    <div class="gold-trophy-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Encouraging Innovation & Excellence</h3>
+                    <p>
+                        The Cyber Security Club encourages students to actively participate in National and International Cybersecurity Competitions, Hackathons, Coding Challenges, and Digital Innovation Projects. Our members regularly apply coding and analysis concepts to secure modern infrastructure.
+                    </p>
+                </div>
+
+                <div class="achievements-timeline">
+                    <div class="achievement-card glow-cyan">
+                        <div class="ach-badge"><i class="fa-solid fa-medal"></i> Competition</div>
+                        <h4>National Cyber Security Quizzes</h4>
+                        <p>Our students participate in National Cyber Safety Quizzes, demonstrating strong skills in identifying vulnerabilities and understanding cyber laws.</p>
+                    </div>
+
+                    <div class="achievement-card glow-purple">
+                        <div class="ach-badge"><i class="fa-solid fa-laptop-code"></i> Innovation</div>
+                        <h4>Coding Challenges & AI Hackathons</h4>
+                        <p>Members participate in school-level and regional coding contests, building Python scripts and securing custom web interfaces.</p>
+                    </div>
+
+                    <div class="achievement-card glow-green">
+                        <div class="ach-badge"><i class="fa-solid fa-users"></i> Engagement</div>
+                        <h4>Cyber Awareness Campaigns</h4>
+                        <p>Students design digital safety brochures and lead peer-to-peer workshops, reaching over 500+ participants across classrooms.</p>
+                    </div>
+                </div>
+
+                <div class="showcase-banner">
+                    <div class="banner-inner">
+                        <i class="fa-solid fa-scroll banner-icon"></i>
+                        <h4>Recognition Dashboard Under Development</h4>
+                        <p>Student awards, CTF rankings, and hackathon certificates will be showcased here sequentially. Stay tuned for upcoming leaderboards!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GALLERY SECTION -->
+        <section id="gallery" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-photo-film"></i> VISUAL RECON</div>
+                <h2 class="section-title">Club Gallery</h2>
+                <p class="section-intro">Visual highlights of our campaigns, interactive workshops, student achievements, and learning sessions.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <div class="gallery-wrapper">
+                <!-- Filtering Buttons -->
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">All Photos</button>
+                    <button class="filter-btn" data-filter="campaign">Campaigns</button>
+                    <button class="filter-btn" data-filter="workshop">Workshops</button>
+                    <button class="filter-btn" data-filter="project">Projects</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="gallery-grid" id="gallery-images-container">
+                    
+                    <div class="gallery-item glassmorphic" data-category="campaign">
+                        <div class="gallery-image-placeholder">
+                            <i class="fa-solid fa-bullhorn placeholder-icon"></i>
+                            <div class="placeholder-overlay">Cyber Safety Pledge Drive</div>
+                        </div>
+                        <div class="gallery-desc">
+                            <h4>Cyber Safety Pledge</h4>
+                            <span class="gallery-tag">Campaign</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glassmorphic" data-category="workshop">
+                        <div class="gallery-image-placeholder">
+                            <i class="fa-solid fa-laptop-code placeholder-icon"></i>
+                            <div class="placeholder-overlay">Interactive Cryptography Coding</div>
+                        </div>
+                        <div class="gallery-desc">
+                            <h4>Coding and Decryption Lab</h4>
+                            <span class="gallery-tag">Workshop</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glassmorphic" data-category="project">
+                        <div class="gallery-image-placeholder">
+                            <i class="fa-solid fa-image placeholder-icon"></i>
+                            <div class="placeholder-overlay">Student Poster Exhibition</div>
+                        </div>
+                        <div class="gallery-desc">
+                            <h4>Cyber Safety Posters</h4>
+                            <span class="gallery-tag">Project</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glassmorphic" data-category="workshop">
+                        <div class="gallery-image-placeholder">
+                            <i class="fa-solid fa-users placeholder-icon"></i>
+                            <div class="placeholder-overlay">Password Security Session</div>
+                        </div>
+                        <div class="gallery-desc">
+                            <h4>Password Audits Workshop</h4>
+                            <span class="gallery-tag">Workshop</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glassmorphic" data-category="campaign">
+                        <div class="gallery-image-placeholder">
+                            <i class="fa-solid fa-shield-halved placeholder-icon"></i>
+                            <div class="placeholder-overlay">Digital Citizenship Presentation</div>
+                        </div>
+                        <div class="gallery-desc">
+                            <h4>Digital Safety Seminar</h4>
+                            <span class="gallery-tag">Campaign</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glassmorphic" data-category="project">
+                        <div class="gallery-image-placeholder">
+                            <i class="fa-solid fa-robot placeholder-icon"></i>
+                            <div class="placeholder-overlay">AI Spam Classifier Demo</div>
+                        </div>
+                        <div class="gallery-desc">
+                            <h4>AI Security Project</h4>
+                            <span class="gallery-tag">Project</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Lightbox Modal -->
+            <div id="gallery-lightbox" class="lightbox-modal">
+                <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+                <div class="lightbox-content-box">
+                    <div id="lightbox-visual" class="lightbox-image-view">
+                        <!-- Icon representation will be scaled here -->
+                        <i id="lightbox-icon" class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="lightbox-caption">
+                        <h4 id="lightbox-title">Image Details</h4>
+                        <p id="lightbox-category">Category</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. JOIN SECTION -->
+        <section id="join" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-user-shield"></i> ENLISTMENT</div>
+                <h2 class="section-title">Join the Club</h2>
+                <p class="section-intro">Become a Cyber Guardian. Membership is open to students in classes VI to XII.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <div class="join-container">
+                <div class="join-info-card glassmorphic border-neon-cyan">
+                    <h3>Why Join the Cyber Guardians?</h3>
+                    <p>Become part of a dedicated team securing our school's digital framework. We train you in hands-on cybersecurity practices and help you stand out in hackathons.</p>
+                    
+                    <ul class="benefits-list">
+                        <li><i class="fa-solid fa-shield-virus highlight-green"></i> <strong>Hands-on Labs:</strong> Learn password auditing and threat modeling.</li>
+                        <li><i class="fa-solid fa-certificate highlight-cyan"></i> <strong>Certificates:</strong> Earn recognitions for school-level activities.</li>
+                        <li><i class="fa-solid fa-user-group highlight-purple"></i> <strong>Teamwork:</strong> Collaborate with peers on AI and coding projects.</li>
+                        <li><i class="fa-solid fa-graduation-cap highlight-pink"></i> <strong>Career Exposure:</strong> Map your learning to professional tracks.</li>
+                    </ul>
+                </div>
+
+                <!-- Joining Application Form -->
+                <div class="join-form-wrapper glassmorphic glow-cyan">
+                    <form id="join-club-form">
+                        <div class="form-title"><i class="fa-solid fa-signature"></i> Guardian Application Form</div>
+                        
+                        <div class="form-group">
+                            <label for="student-name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="student-name" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="student-class">Class/Grade <span class="required">*</span></label>
+                                <select id="student-class" required>
+                                    <option value="" disabled selected>Select your Class</option>
+                                    <option value="6">Class VI</option>
+                                    <option value="7">Class VII</option>
+                                    <option value="8">Class VIII</option>
+                                    <option value="9">Class IX</option>
+                                    <option value="10">Class X</option>
+                                    <option value="11">Class XI</option>
+                                    <option value="12">Class XII</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="student-email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="student-email" required placeholder="yourname@gmail.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Primary Areas of Interest (Select all that apply)</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="interest" value="ethical-hacking"> Ethical Hacking
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="interest" value="coding"> Python & Secure Coding
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="interest" value="forensics"> Digital Forensics
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="interest" value="ai"> AI & Cybersecurity
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivation-text">Why do you want to join the Cyber Security Club? <span class="required">*</span></label>
+                            <textarea id="motivation-text" required rows="4" placeholder="Briefly describe your interest in tech and digital safety..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+                    </form>
+
+                    <!-- Submission Success Box -->
+                    <div id="join-success-box" class="hidden text-center">
+                        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <h3>Application Broadcast Complete</h3>
+                        <p>Thank you, <strong id="success-student-name">Student</strong>! Your application has been logged into the secure repository.</p>
+                        <p class="small-text">Status: <span class="highlight-green">Pending Mentor Review</span></p>
+                        
+                        <div class="success-actions">
+                            <button type="button" class="btn btn-secondary" id="reset-join-form-btn">Submit Another Application</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT SECTION -->
+        <section id="contact" class="content-view">
+            <div class="section-header">
+                <div class="section-badge"><i class="fa-solid fa-envelope"></i> TRANSCEIVER</div>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-intro">Establish contact or reach out to our club mentor for inquiries.</p>
+                <div class="section-separator"></div>
+            </div>
+
+            <div class="contact-grid">
+                
+                <!-- Contact Details -->
+                <div class="contact-info glassmorphic border-neon-cyan">
+                    <h3 class="info-title"><i class="fa-solid fa-building-columns"></i> KV1 Naval Base Kochi</h3>
+                    <p class="address-text">
+                        PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi<br>
+                        Naval Base, Kochi, Kerala - 682004
+                    </p>
+
+                    <div class="contact-methods">
+                        <div class="method-row">
+                            <div class="method-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <div class="method-desc">
+                                <strong>Club Mentor:</strong>
+                                <span>Ms. Hema C N (Computer Science Teacher)</span>
+                            </div>
+                        </div>
+                        <div class="method-row">
+                            <div class="method-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="method-desc">
+                                <strong>Official Email:</strong>
+                                <a href="mailto:cyberclub.kvkochi@gmail.com">cyberclub.kvkochi@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-footer">
+                        <div class="motto-strip">
+                            <span>Motto:</span>
+                            <strong>"Secure Today, Innovate Tomorrow"</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Interactive Terminal for Queries -->
+                <div class="contact-form-wrapper glassmorphic glow-purple">
+                    <form id="contact-form">
+                        <div class="form-title"><i class="fa-solid fa-message"></i> Direct Transmission Console</div>
+                        
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" required placeholder="Enter name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" required placeholder="e.g., Guest Lecture Inquiry">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-msg">Message Payload</label>
+                            <textarea id="contact-msg" required rows="4" placeholder="Enter details here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-satellite-dish"></i> Broadcast Message</button>
+                    </form>
+
+                    <div id="contact-success" class="hidden text-center">
+                        <div class="success-icon highlight-purple"><i class="fa-solid fa-circle-check"></i></div>
+                        <h3>Transmission Relayed</h3>
+                        <p>Your message payload was encrypted and dispatched to the club administrators successfully.</p>
+                        <button type="button" class="btn btn-secondary" id="reset-contact-btn">New Message</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="foot-logo"><i class="fa-solid fa-shield-halved"></i> Cyber Security Club</span>
+                <span class="foot-sch">PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi</span>
+            </div>
+            
+            <div class="footer-motto">
+                <span class="highlight-purple">"Secure Today, Innovate Tomorrow"</span>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2026 PM SHRI Kendriya Vidyalaya No.1 Naval Base Kochi – Cyber Security Club</p>
+                <p class="developer-tag">Designed with <i class="fa-solid fa-heart highlight-pink"></i> for safer digital classrooms</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Local JS Script Loader -->
+    <script src="app.js"></script>
+</body>
+</html>
